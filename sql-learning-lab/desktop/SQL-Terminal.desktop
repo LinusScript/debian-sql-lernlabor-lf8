@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=SQL-Terminal mit Protokoll
+Comment=MariaDB-Lernsitzung mit tee-Protokoll starten
+Exec=xfce4-terminal --working-directory=/home/linus/sql-lab --command=/home/linus/sql-lab/bin/start-sql-session.sh
+Icon=utilities-terminal
+Terminal=false
+Categories=Development;Database;

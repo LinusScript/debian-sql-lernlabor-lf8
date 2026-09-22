@@ -2,3 +2,17 @@
 playground/tmp/
 *.log
 
+# Lokale Zugangsdaten und Umgebungsvariablen
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Lokale Datenbanksicherungen und Sitzungsnachweise
+*.sql.gz
+backups/
+logs/
+sql-learning-lab/portfolio/meine-nachweise/

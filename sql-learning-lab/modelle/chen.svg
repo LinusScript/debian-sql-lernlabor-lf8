@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Chen-Modell des SQL-Lernlabors</title>
+  <desc id="desc">Entitäten Kunde, Verkauf, Verkaufsposition, Artikel, Kategorie und Lieferant mit Beziehungen, Kardinalitäten und schwacher Entität Verkaufsposition.</desc>
+  <defs>
+    <style>
+      .entity { fill: #dbeafe; stroke: #334155; stroke-width: 2; }
+      .weak { fill: #ede9fe; stroke: #6d28d9; stroke-width: 2; }
+      .relation { fill: #fef3c7; stroke: #92400e; stroke-width: 2; }
+      .attribute { fill: #ffffff; stroke: #64748b; stroke-width: 1.5; }
+      .line { fill: none; stroke: #64748b; stroke-width: 2; }
+      .strong-line { fill: none; stroke: #6d28d9; stroke-width: 4; }
+      .label { font: 600 16px Arial, sans-serif; fill: #0f172a; text-anchor: middle; dominant-baseline: middle; }
+      .small { font: 14px Arial, sans-serif; fill: #334155; text-anchor: middle; }
+      .key { font: 14px Arial, sans-serif; fill: #0f172a; text-anchor: middle; text-decoration: underline; }
+      .note { font: 14px Arial, sans-serif; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect x="20" y="20" width="1160" height="720" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="50" y="58" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#0f172a">Chen-Modell: Verkaufssystem</text>
+  <text x="50" y="86" class="note">Doppelte Umrandung: schwache Entität; doppelte Verbindung: identifizierende Beziehung</text>
+
+  <!-- Main relationship chain -->
+  <rect class="entity" x="55" y="270" width="145" height="70" rx="8"/>
+  <text class="label" x="127" y="305">KUNDE</text>
+
+  <polygon class="relation" points="265,305 330,260 395,305 330,350"/>
+  <text class="label" x="330" y="305">BESTELLT</text>
+
+  <rect class="entity" x="455" y="270" width="145" height="70" rx="8"/>
+  <text class="label" x="527" y="305">VERKAUF</text>
+
+  <polygon class="relation" points="665,305 735,258 805,305 735,352"/>
+  <polygon points="677,305 735,266 793,305 735,344" fill="none" stroke="#92400e" stroke-width="1.5"/>
+  <text class="label" x="735" y="305">ENTHÄLT</text>
+
+  <rect class="weak" x="865" y="263" width="245" height="84" rx="8"/>
+  <rect x="873" y="271" width="229" height="68" rx="5" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+  <text class="label" x="987" y="305">VERKAUFSPOSITION</text>
+
+  <line class="line" x1="200" y1="305" x2="265" y2="305"/>
+  <line class="line" x1="395" y1="305" x2="455" y2="305"/>
+  <line class="strong-line" x1="600" y1="299" x2="665" y2="299"/>
+  <line class="strong-line" x1="600" y1="311" x2="665" y2="311"/>
+  <line class="strong-line" x1="805" y1="299" x2="865" y2="299"/>
+  <line class="strong-line" x1="805" y1="311" x2="865" y2="311"/>
+  <text class="small" x="230" y="290">0..N</text>
+  <text class="small" x="425" y="290">0..1</text>
+  <text class="small" x="632" y="286">1</text>
+  <text class="small" x="835" y="286">1..N</text>
+
+  <!-- Article relationship -->
+  <polygon class="relation" points="920,465 987,423 1054,465 987,507"/>
+  <text class="label" x="987" y="465">BETRIFFT</text>
+  <rect class="entity" x="915" y="580" width="145" height="70" rx="8"/>
+  <text class="label" x="987" y="615">ARTIKEL</text>
+  <line class="strong-line" x1="981" y1="347" x2="981" y2="423"/>
+  <line class="strong-line" x1="993" y1="347" x2="993" y2="423"/>
+  <line class="line" x1="987" y1="507" x2="987" y2="580"/>
+  <text class="small" x="1015" y="390">N</text>
+  <text class="small" x="1010" y="550">1</text>
+
+  <!-- Category and supplier -->
+  <rect class="entity" x="430" y="580" width="155" height="70" rx="8"/>
+  <text class="label" x="507" y="615">KATEGORIE</text>
+  <polygon class="relation" points="650,615 727,570 804,615 727,660"/>
+  <text class="label" x="727" y="615">GEHÖRT ZU</text>
+  <line class="line" x1="585" y1="615" x2="650" y2="615"/>
+  <line class="strong-line" x1="804" y1="609" x2="915" y2="609"/>
+  <line class="strong-line" x1="804" y1="621" x2="915" y2="621"/>
+  <text class="small" x="618" y="600">1</text>
+  <text class="small" x="858" y="600">N</text>
+
+  <rect class="entity" x="55" y="580" width="160" height="70" rx="8"/>
+  <text class="label" x="135" y="615">LIEFERANT</text>
+  <polygon class="relation" points="275,615 337,575 399,615 337,655"/>
+  <text class="label" x="337" y="615">LIEFERT</text>
+  <path class="line" d="M215 615 H275"/>
+  <path class="line" d="M337 655 V700 H987 V650"/>
+  <text class="small" x="245" y="600">0..N</text>
+  <text class="small" x="970" y="688">0..1</text>
+
+  <!-- Key attributes -->
+  <ellipse class="attribute" cx="527" cy="165" rx="82" ry="34"/>
+  <text class="key" x="527" y="170">verkauf_id</text>
+  <line class="line" x1="527" y1="199" x2="527" y2="270"/>
+
+  <ellipse class="attribute" cx="987" cy="160" rx="142" ry="40" stroke-dasharray="7 5"/>
+  <text class="small" x="987" y="155">positions_nr</text>
+  <text class="small" x="987" y="176">partieller Schlüssel</text>
+  <line class="line" x1="987" y1="200" x2="987" y2="263"/>
+
+  <ellipse class="attribute" cx="1130" cy="615" rx="62" ry="32"/>
+  <text class="key" x="1130" y="620">artikel_id</text>
+  <line class="line" x1="1060" y1="615" x2="1068" y2="615"/>
+
+  <text x="50" y="715" class="note">Teilnahmebedingungen: Verkauf nimmt vollständig an ENTHÄLT teil; eine Position gehört genau zu einem Verkauf und betrifft genau einen Artikel.</text>
+</svg>

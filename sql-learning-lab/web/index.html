@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL-Lernplan</title>
+  <style>
+    :root { --bg:#07101f; --panel:#111f36; --text:#e8eef8; --muted:#9aabc3; --cyan:#38d9ff; --green:#42e8a4; --line:#263a57; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--text); background:radial-gradient(circle at 15% 0,rgba(56,217,255,.14),transparent 30rem),var(--bg); font:16px/1.6 system-ui,sans-serif; }
+    main { width:min(980px,calc(100% - 34px)); margin:auto; padding:52px 0; }
+    a { color:var(--cyan); }
+    .back { text-decoration:none; font-weight:700; }
+    h1 { margin:25px 0 12px; font-size:clamp(38px,7vw,66px); line-height:1; letter-spacing:-.045em; }
+    .lead { max-width:760px; color:var(--muted); font-size:19px; }
+    .meta { display:flex; flex-wrap:wrap; gap:9px; margin:28px 0 38px; }
+    .pill { padding:8px 12px; border:1px solid var(--line); border-radius:999px; color:var(--muted); }
+    .steps { display:grid; gap:14px; }
+    article { display:grid; grid-template-columns:54px 1fr; gap:18px; padding:22px; border:1px solid var(--line); border-radius:18px; background:rgba(17,31,54,.86); }
+    .number { display:grid; place-items:center; width:45px; height:45px; border-radius:13px; background:rgba(56,217,255,.1); color:var(--cyan); font-weight:800; }
+    h2 { margin:1px 0 6px; font-size:20px; }
+    p { margin:0; color:var(--muted); }
+    code { color:#c4b5fd; }
+    .start { margin-top:34px; padding:24px; border:1px solid rgba(66,232,164,.35); border-radius:18px; background:rgba(66,232,164,.06); }
+    .start h2 { color:var(--green); }
+    pre { overflow:auto; margin:14px 0 0; padding:15px; border-radius:12px; background:#050b15; color:#dbeafe; }
+    @media(max-width:560px){ article{grid-template-columns:1fr}.number{width:40px;height:40px} }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="/">← Zurück zum Dashboard</a>
+    <h1>SQL-Lernplan</h1>
+    <p class="lead">Bearbeite die Phasen der Reihe nach. Sammle SQL-Anweisungen, Ausgaben, Erklärungen und Reflexionen direkt für dein ePortfolio.</p>
+    <div class="meta">
+      <span class="pill">Datenbank: <code>schule</code></span>
+      <span class="pill">Benutzer: <code>sqlstudent</code></span>
+      <span class="pill">Arbeitsordner: <code>~/sql-lab</code></span>
+    </div>
+    <section class="steps">
+      <article><span class="number">1</span><div><h2>DBMS und Verbindung</h2><p>Version, Dienst, Port, Client und Verbindung prüfen. Sitzung mit tee protokollieren und Serverlogs auswerten.</p></div></article>
+      <article><span class="number">2</span><div><h2>Rohdaten und 3NF</h2><p>Funktionale Abhängigkeiten bestimmen, Anomalien erklären und die Rohrelation schrittweise bis zur dritten Normalform zerlegen.</p></div></article>
+      <article><span class="number">3</span><div><h2>Chen- und relationales Modell</h2><p>Kardinalitäten, Teilnahmebedingungen, schwache Entität und partiellen Schlüssel begründen. Danach Tabellen ableiten.</p></div></article>
+      <article><span class="number">4</span><div><h2>Schema und Import</h2><p>Fünf Rohskriptfehler finden. Tabellen in korrekter Reihenfolge erstellen, Daten importieren und Zeilenzahlen prüfen.</p></div></article>
+      <article><span class="number">5</span><div><h2>SELECT und Auswertungen</h2><p>Sechs Abfragen mit WHERE, ORDER BY, JOIN, COUNT, AVG, GROUP BY und Aliasnamen ausführen und erklären.</p></div></article>
+      <article><span class="number">6</span><div><h2>Sichere Änderungen</h2><p>UPDATE und DELETE mit Vorher-Nachher-Ausgabe, Transaktion, COMMIT oder ROLLBACK belegen.</p></div></article>
+      <article><span class="number">7</span><div><h2>Referenzielle Integrität</h2><p>Gültige und ungültige Fremdschlüssel sowie RESTRICT, CASCADE und SET NULL praktisch testen.</p></div></article>
+      <article><span class="number">8</span><div><h2>Rollen und Rechte</h2><p>Lesen, Datenpflege und Schemaentwicklung trennen. CREATE USER, GRANT, REVOKE, DROP USER und SHOW GRANTS einsetzen.</p></div></article>
+      <article><span class="number">9</span><div><h2>Fehleranalyse und ePortfolio</h2><p>Drei Fehler reproduzieren und korrigieren. Lösungen, Ergebnisse, Schwierigkeiten, Arbeitsweise und nächsten Lernschritt dokumentieren.</p></div></article>
+    </section>
+    <section class="start">
+      <h2>Im Terminal starten</h2>
+      <p>Der Starter fragt das Passwort verdeckt ab und protokolliert SQL-Eingaben sowie Ausgaben.</p>
+      <pre><code>cd ~/sql-lab
+./bin/check-lab.sh
+./bin/start-sql-session.sh</code></pre>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+digraph Chen {
+  graph [rankdir=LR, bgcolor="white", splines=polyline, nodesep=0.55, ranksep=0.9];
+  node [fontname="Arial", fontsize=10, color="#334155"];
+  edge [fontname="Arial", fontsize=9, color="#64748b"];
+
+  kunde [label="KUNDE", shape=box, style="rounded,filled", fillcolor="#dbeafe"];
+  verkauf [label="VERKAUF", shape=box, style="rounded,filled", fillcolor="#dbeafe"];
+  position [label="VERKAUFSPOSITION", shape=box, peripheries=2, style="filled", fillcolor="#ede9fe"];
+  artikel [label="ARTIKEL", shape=box, style="rounded,filled", fillcolor="#dbeafe"];
+  kategorie [label="KATEGORIE", shape=box, style="rounded,filled", fillcolor="#dbeafe"];
+  lieferant [label="LIEFERANT", shape=box, style="rounded,filled", fillcolor="#dbeafe"];
+
+  bestellt [label="BESTELLT", shape=diamond, style=filled, fillcolor="#fef3c7"];
+  enthaelt [label="ENTHÄLT", shape=diamond, peripheries=2, style=filled, fillcolor="#fef3c7"];
+  betrifft [label="BETRIFFT", shape=diamond, style=filled, fillcolor="#fef3c7"];
+  gehoert [label="GEHÖRT ZU", shape=diamond, style=filled, fillcolor="#fef3c7"];
+  liefert [label="LIEFERT", shape=diamond, style=filled, fillcolor="#fef3c7"];
+
+  kunde -> bestellt [label="0..N"];
+  bestellt -> verkauf [label="0..1"];
+  verkauf -> enthaelt [label="1", penwidth=2];
+  enthaelt -> position [label="1..N", penwidth=2];
+  position -> betrifft [label="N", penwidth=2];
+  betrifft -> artikel [label="1"];
+  artikel -> gehoert [label="N", penwidth=2];
+  gehoert -> kategorie [label="1"];
+  lieferant -> liefert [label="0..N"];
+  liefert -> artikel [label="0..1"];
+
+  verkauf_id [label=<<U>verkauf_id</U>>, shape=ellipse];
+  position_nr [label="positions_nr (partieller Schlüssel)", shape=ellipse, style=dashed];
+  artikel_id [label=<<U>artikel_id</U>>, shape=ellipse];
+  verkauf_id -> verkauf [dir=none];
+  position_nr -> position [dir=none];
+  artikel_id -> artikel [dir=none];
+}

@@ -1,58 +1,139 @@
-# Linux lernen
+# Debian-, Linux- und SQL-Lernlabor
 
-Dieses Repo ist mein einfacher Lernordner für Linux.
+Dieses private Lernrepository dokumentiert den Aufbau einer Debian-13-VM vom
+Linux-Terminal bis zum vollständigen MariaDB-Lernserver. Es verbindet
+Systemadministration, SQL-Grundlagen, Datenmodellierung, Rechteverwaltung und
+die Nachweise für die Themenwoche LF8.
 
-Ich nutze es, um Kapitel zu lesen, Aufgaben zu lösen, wichtige Befehle zu
-sammeln und eigene Notizen zu schreiben.
+## Was im Lernserver enthalten ist
 
-## Struktur
+- Debian 13 (Trixie) mit XFCE und LightDM
+- MariaDB als relationales Datenbankmanagementsystem
+- Apache und PHP für lokale Webwerkzeuge
+- phpMyAdmin und Adminer zur grafischen Datenbankverwaltung
+- Cockpit zur grafischen Serververwaltung
+- Datenbank `schule` mit normalisiertem Verkaufsschema und Testdaten
+- Terminalbasierte SQL-Sitzungen mit Protokolldateien
+- Shell-Audit für interaktive Befehle
+- Übungen, Fehlerfälle, Rollen, Integritätstests und ePortfolio-Vorlage
 
-```text
-linux-lernen/
-├── README.md
-├── kapitel/
-│   ├── 01-linux-verstehen-und-system-erkunden.md
-│   └── 02-benutzer-gruppen-berechtigungen.md
-├── aufgaben/
-│   ├── 01-aufgaben.md
-│   └── 02-aufgaben.md
-├── befehle/
-│   └── wichtige-befehle.md
-├── notizen/
-│   └── eigene-notizen.md
-└── skripte/
-    └── README.md
+## Einstieg
+
+| Ziel | Dokument |
+| --- | --- |
+| Gesamtsystem verstehen | [Systemübersicht](docs/01-systemuebersicht.md) |
+| Installation nachvollziehen | [Installation und Wiederaufbau](docs/02-installation-und-wiederaufbau.md) |
+| Weboberflächen unterscheiden | [Weboberflächen](docs/03-weboberflaechen.md) |
+| SQL im Terminal und Logs nutzen | [Terminal und Protokollierung](docs/04-terminal-und-protokollierung.md) |
+| Verbindungs- und APT-Fehler lösen | [Fehlerbehebung](docs/05-fehlerbehebung.md) |
+| Nach Bewertungsbogen lernen | [Lernpfad und Bewertung](docs/06-lernpfad-und-bewertung.md) |
+| Fachgespräch vorbereiten | [Präsentationsleitfaden](docs/07-praesentationsleitfaden.md) |
+| Zugangsdaten sicher behandeln | [Sicherheit](SECURITY.md) |
+| SQL praktisch üben | [SQL-Lernlabor](sql-learning-lab/README.md) |
+
+## Architektur
+
+```mermaid
+flowchart LR
+    B[Browser] -->|HTTP 80| A[Apache Dashboard]
+    B -->|HTTP 80| P[phpMyAdmin]
+    B -->|HTTP 80| D[Adminer]
+    B -->|HTTPS 9090| C[Cockpit]
+    T[Terminal / MariaDB-Client] -->|lokal 3306| M[(MariaDB)]
+    P --> M
+    D --> M
+    S[SQL-Skripte] --> T
+    T --> L[SQL-Sitzungslogs]
+    H[Bash-Sitzung] --> Q[Shell-Audit-Log]
 ```
 
-## Lernreihenfolge
+Der MariaDB-Port `3306` muss für dieses lokale Lernlabor nicht im Netzwerk
+freigegeben werden. Terminal, phpMyAdmin und Adminer greifen auf dem Server
+lokal auf MariaDB zu.
 
-1. `kapitel/01-linux-verstehen-und-system-erkunden.md`
-2. `aufgaben/01-aufgaben.md`
-3. eigene Erkenntnisse in `notizen/eigene-notizen.md` schreiben
-4. `kapitel/02-benutzer-gruppen-berechtigungen.md`
-5. `aufgaben/02-aufgaben.md`
-6. wichtige Befehle in `befehle/wichtige-befehle.md` ergänzen
+## Schnellstart auf der Debian-VM
 
-## Arbeitsweise
+```bash
+cd ~/sql-lab
+./bin/check-lab.sh
+./bin/start-sql-session.sh
+```
 
-Pro Kapitel arbeite ich so:
+In MariaDB helfen diese ersten Befehle:
 
-1. Kapitel lesen
-2. Befehle im Terminal ausprobieren
-3. Aufgaben erledigen
-4. eigene Notizen schreiben
-5. Änderungen mit Git speichern
+```sql
+SHOW DATABASES;
+USE schule;
+SHOW TABLES;
+SELECT * FROM artikel ORDER BY artikel_id;
+SELECT * FROM v_verkaufsuebersicht ORDER BY verkauf_id, positions_nr;
+```
 
-## Git-Grundablauf
+## Lokale Webadressen
+
+Die aktuelle VM-Adresse lautet `192.168.64.7`:
+
+- Dashboard: <http://192.168.64.7/>
+- phpMyAdmin: <http://192.168.64.7/phpmyadmin/>
+- Adminer: <http://192.168.64.7/adminer/>
+- Cockpit: <https://192.168.64.7:9090/>
+
+Die IP-Adresse kann sich nach einem Neustart oder einer Änderung der
+VM-Netzwerkkonfiguration ändern. Mit `ip -br address` wird die aktuelle Adresse
+geprüft.
+
+## Empfohlene Lernreihenfolge
+
+1. Systemübersicht lesen und Dienste, Clients und Ports erklären.
+2. Normalisierung und Datenmodelle im Ordner `sql-learning-lab/modelle/`
+   durcharbeiten.
+3. Schema und Testdaten aus `sql-learning-lab/sql/` nachvollziehen.
+4. Sechs Abfragen, sichere Änderungen und drei Fehlerfälle ausführen.
+5. Integritätsregeln und Rollen praktisch testen.
+6. Eigene Terminalausgaben in das ePortfolio übernehmen.
+7. Mit der Bewertungsmatrix prüfen, welche Nachweise noch fehlen.
+8. Fachfragen aus dem Präsentationsleitfaden laut beantworten.
+
+## Repository-Struktur
+
+```text
+.
+├── README.md
+├── SECURITY.md
+├── docs/                       Gesamtdokumentation und Lernpfad
+├── kapitel/                    Linux-Grundlagen
+├── aufgaben/                   Linux-Übungen
+├── befehle/                    Linux-Befehlsübersicht
+├── notizen/                    Eigene Notizen
+├── debian-server-config/       Dashboard- und Shell-Audit-Konfiguration
+└── sql-learning-lab/
+    ├── bin/                    Prüf-, Sitzungs- und Backupskripte
+    ├── modelle/                Normalisierung, Chen und relationales Modell
+    ├── sql/                    Ausführbare SQL-Lernskripte
+    └── portfolio/              ePortfolio-Vorlage
+```
+
+## Nachweise richtig dokumentieren
+
+Ein guter Nachweis enthält nicht nur den SQL-Befehl, sondern vier Teile:
+
+1. Ziel: Was soll geprüft oder verändert werden?
+2. Befehl: Welche Anweisung wurde verwendet?
+3. Ergebnis: Welche Ausgabe oder Fehlermeldung erschien?
+4. Erklärung: Warum ist das Ergebnis fachlich richtig?
+
+Die vorbereiteten Dateien sind Lernmaterial. Eigene Ausgaben, Begründungen und
+Reflexionen müssen selbst ergänzt werden, damit das ePortfolio die eigene
+Leistung belegt.
+
+## Git-Arbeitsablauf
 
 ```bash
 git status
 git add .
-git commit -m "Linux Kapitel bearbeitet"
+git commit -m "Lernnachweis ergänzen"
 git push
 ```
 
-## Wichtig
-
-Keine Passwörter, privaten SSH-Keys, Tokens oder echten Zugangsdaten in dieses
-Repo schreiben.
+Vor jedem Push prüfen, dass keine Passwörter, Tokens, privaten Schlüssel,
+Datenbank-Dumps oder persönlichen Logdateien enthalten sind.

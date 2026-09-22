@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=SQL-Lernserver
+Comment=Dashboard, phpMyAdmin, Adminer und Cockpit öffnen
+Exec=firefox-esr http://192.168.64.7/
+Icon=applications-internet
+Terminal=false
+Categories=Development;Database;
