@@ -33,6 +33,14 @@ Die protokollierte MariaDB-Sitzung landet automatisch in `~/sql-lab/logs/`.
 11. `sql/07_fehlerfaelle.sql`: Drei typische Fehler analysieren und korrigieren.
 12. `portfolio/VORLAGE.md`: Belege, Ergebnisse, Schwierigkeiten und Reflexion dokumentieren.
 
+## Lernfeld08-Datenbank aus Aufgabenpaket 1 bis 3
+
+Der Ordner [`lernfeld08/`](lernfeld08/README.md) enthält die neue Datenbank
+`Datenbank Lernfeld08` mit den sechs Tabellen aus dem 3NF-/EER-Modell, den
+bereinigten neun Verkäufen und den elf Positionen. Das tatsächlich
+durchgeführte Einrichtungs- und Betriebsprotokoll steht in
+[`portfolio/AUFGABENPAKET-3.md`](portfolio/AUFGABENPAKET-3.md).
+
 ## Weboberflächen
 
 - Startseite: `http://192.168.64.7/`

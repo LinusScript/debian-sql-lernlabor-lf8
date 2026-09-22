@@ -15,7 +15,7 @@ Original-Arbeitsblatt wird nicht in diesem Repository veröffentlicht.
 | DBMS, Client, Port und typische Fehler | `bin/check-lab.sh`, `sql/07_fehlerfaelle.sql` |
 | WHERE, ORDER BY, COUNT und AVG | `sql/03_select_beispiele.sql` |
 | Rohdaten sichern und normalisieren | `bin/backup-schule.sh`, `roh_artikel` und Normalisierungsdokument |
-| DBMS prüfen und mit tee protokollieren | `bin/start-sql-session.sh` und `logs/` |
+| DBMS prüfen und mit tee protokollieren | `lernfeld08/05_ap3_funktionspruefung.sql` und `portfolio/AUFGABENPAKET-3.md` |
 | Fünf Artikel und sechs Abfragen | `sql/02_testdaten.sql`, `sql/03_select_beispiele.sql` |
 | UPDATE/DELETE mit Vorher-Nachher | `sql/04_aenderungen_sicher.sql` |
 | Fünf Rohskriptbefunde | `sql/00_rohskript_mit_fehlern.sql` |

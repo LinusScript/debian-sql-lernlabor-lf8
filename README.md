@@ -28,6 +28,7 @@ die Nachweise für die Themenwoche LF8.
 | Verbindungs- und APT-Fehler lösen | [Fehlerbehebung](docs/05-fehlerbehebung.md) |
 | Nach Bewertungsbogen lernen | [Lernpfad und Bewertung](docs/06-lernpfad-und-bewertung.md) |
 | Fachgespräch vorbereiten | [Präsentationsleitfaden](docs/07-praesentationsleitfaden.md) |
+| Aufgabenpaket 3 nachweisen | [Einrichtungsprotokoll](sql-learning-lab/portfolio/AUFGABENPAKET-3.md) |
 | Zugangsdaten sicher behandeln | [Sicherheit](SECURITY.md) |
 | SQL praktisch üben | [SQL-Lernlabor](sql-learning-lab/README.md) |
 
@@ -90,9 +91,10 @@ geprüft.
 3. Schema und Testdaten aus `sql-learning-lab/sql/` nachvollziehen.
 4. Sechs Abfragen, sichere Änderungen und drei Fehlerfälle ausführen.
 5. Integritätsregeln und Rollen praktisch testen.
-6. Eigene Terminalausgaben in das ePortfolio übernehmen.
-7. Mit der Bewertungsmatrix prüfen, welche Nachweise noch fehlen.
-8. Fachfragen aus dem Präsentationsleitfaden laut beantworten.
+6. Aufgabenpaket 3 mit dem Einrichtungsprotokoll nachvollziehen.
+7. Eigene Terminalausgaben in das ePortfolio übernehmen.
+8. Mit der Bewertungsmatrix prüfen, welche Nachweise noch fehlen.
+9. Fachfragen aus dem Präsentationsleitfaden laut beantworten.
 
 ## Repository-Struktur
 
