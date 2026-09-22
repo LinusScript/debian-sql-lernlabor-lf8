@@ -56,7 +56,7 @@ cat /etc/os-release
 
 ```bash
 uname -r
-```
+Test```
 (Tipp: Zeigt die Version des Linux-Kernels.)
 
 ```bash
