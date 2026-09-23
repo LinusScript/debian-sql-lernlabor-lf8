@@ -41,6 +41,14 @@ bereinigten neun Verkäufen und den elf Positionen. Das tatsächlich
 durchgeführte Einrichtungs- und Betriebsprotokoll steht in
 [`portfolio/AUFGABENPAKET-3.md`](portfolio/AUFGABENPAKET-3.md).
 
+## Aufgabenpaket 4: SQL und Datenbankaufbau
+
+Der Ordner [`aufgabenpaket-4/`](aufgabenpaket-4/README.md) enthält die drei
+geforderten Aufbauskripte `01_struktur.sql`, `02_integritaet.sql` und
+`03_testdaten.sql`, die Konsolenübungen mit `tee` sowie eine vollständige
+ePortfolio-Dokumentation. Dafür wird die getrennte Datenbank
+`dbverkauf_ap4` verwendet; `Datenbank Lernfeld08` bleibt unverändert.
+
 ## Weboberflächen
 
 - Startseite: `http://192.168.64.7/`

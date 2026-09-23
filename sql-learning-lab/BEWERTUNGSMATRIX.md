@@ -23,6 +23,9 @@ Original-Arbeitsblatt wird nicht in diesem Repository veröffentlicht.
 | Drei Rollen und Rechteprüfung | `sql/06_rollen_und_rechte.sql` |
 | Aufgaben, Lösungen, Wege und Herausforderungen | `portfolio/VORLAGE.md` |
 | Reflexion und nächster Lernschritt | Abschnitt 9 der Portfolio-Vorlage |
+| Aufgabenpaket 4: drei getrennte Aufbauskripte | `aufgabenpaket-4/sql/01_struktur.sql` bis `03_testdaten.sql` |
+| Aufgabenpaket 4: SELECT, UPDATE, DELETE und Fehleranalyse | `aufgabenpaket-4/sql/04_select.sql` bis `06_fehleranalyse.sql` |
+| Aufgabenpaket 4: ePortfolio und Fremdgruppenprüfung | `aufgabenpaket-4/portfolio/` |
 
 ## Persönlicher Nachweisstatus
 

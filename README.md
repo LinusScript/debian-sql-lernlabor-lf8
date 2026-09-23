@@ -29,6 +29,7 @@ die Nachweise für die Themenwoche LF8.
 | Nach Bewertungsbogen lernen | [Lernpfad und Bewertung](docs/06-lernpfad-und-bewertung.md) |
 | Fachgespräch vorbereiten | [Präsentationsleitfaden](docs/07-praesentationsleitfaden.md) |
 | Aufgabenpaket 3 nachweisen | [Einrichtungsprotokoll](sql-learning-lab/portfolio/AUFGABENPAKET-3.md) |
+| Aufgabenpaket 4 bearbeiten | [SQL und Datenbankaufbau](sql-learning-lab/aufgabenpaket-4/README.md) |
 | Zugangsdaten sicher behandeln | [Sicherheit](SECURITY.md) |
 | SQL praktisch üben | [SQL-Lernlabor](sql-learning-lab/README.md) |
 
@@ -92,9 +93,11 @@ geprüft.
 4. Sechs Abfragen, sichere Änderungen und drei Fehlerfälle ausführen.
 5. Integritätsregeln und Rollen praktisch testen.
 6. Aufgabenpaket 3 mit dem Einrichtungsprotokoll nachvollziehen.
-7. Eigene Terminalausgaben in das ePortfolio übernehmen.
-8. Mit der Bewertungsmatrix prüfen, welche Nachweise noch fehlen.
-9. Fachfragen aus dem Präsentationsleitfaden laut beantworten.
+7. Aufgabenpaket 4 mit den drei Aufbauskripten und echten `tee`-Nachweisen
+   nachvollziehen.
+8. Eigene Terminalausgaben in das ePortfolio übernehmen.
+9. Mit der Bewertungsmatrix prüfen, welche Nachweise noch fehlen.
+10. Fachfragen aus dem Präsentationsleitfaden laut beantworten.
 
 ## Repository-Struktur
 
@@ -112,7 +115,8 @@ geprüft.
     ├── bin/                    Prüf-, Sitzungs- und Backupskripte
     ├── modelle/                Normalisierung, Chen und relationales Modell
     ├── sql/                    Ausführbare SQL-Lernskripte
-    └── portfolio/              ePortfolio-Vorlage
+    ├── portfolio/              ePortfolio-Vorlage
+    └── aufgabenpaket-4/        SQL-Aufbau, Dokumentation und echte Nachweise
 ```
 
 ## Nachweise richtig dokumentieren

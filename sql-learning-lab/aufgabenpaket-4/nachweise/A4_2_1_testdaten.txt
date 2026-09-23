@@ -1,0 +1,26 @@
+MariaDB [dbverkauf_ap4]> SELECT artikel_id, sku, bezeichnung, preis, bestand FROM artikel ORDER BY artikel_id;
++------------+----------+-------------------------+-------+---------+
+| artikel_id | sku      | bezeichnung             | preis | bestand |
++------------+----------+-------------------------+-------+---------+
+|        101 | AP4-1001 | USB-Tastatur            | 24.90 |      20 |
+|        102 | AP4-1002 | Ergonomische Maus       | 29.50 |      15 |
+|        103 | AP4-2001 | Gigabit-Switch 8-Port   | 59.90 |       8 |
+|        104 | AP4-2002 | Netzwerkkabel Cat6, 5 m |  8.90 |      40 |
+|        105 | AP4-3001 | USB-SSD 1 TB            | 84.00 |       6 |
++------------+----------+-------------------------+-------+---------+
+5 rows in set (0.002 sec)
+
+MariaDB [dbverkauf_ap4]> SELECT 'kategorie' AS tabelle, COUNT(*) AS zeilen FROM kategorie UNION ALL SELECT 'lieferant', COUNT(*) FROM lieferant UNION ALL SELECT 'kunde', COUNT(*) FROM kunde UNION ALL SELECT 'artikel', COUNT(*) FROM artikel UNION ALL SELECT 'verkauf', COUNT(*) FROM verkauf UNION ALL SELECT 'position', COUNT(*) FROM position;
++-----------+--------+
+| tabelle   | zeilen |
++-----------+--------+
+| kategorie |      3 |
+| lieferant |      2 |
+| kunde     |      2 |
+| artikel   |      5 |
+| verkauf   |      2 |
+| position  |      3 |
++-----------+--------+
+6 rows in set (0.001 sec)
+
+MariaDB [dbverkauf_ap4]> notee

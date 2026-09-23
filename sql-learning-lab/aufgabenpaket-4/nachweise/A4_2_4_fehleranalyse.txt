@@ -1,0 +1,77 @@
+MariaDB [(none)]> USE dbverkauf_ap4;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+MariaDB [dbverkauf_ap4]> SELECT * FROM artikell;
+ERROR 1146 (42S02): Table 'dbverkauf_ap4.artikell' doesn't exist
+MariaDB [dbverkauf_ap4]> SHOW TABLES;
++-------------------------+
+| Tables_in_dbverkauf_ap4 |
++-------------------------+
+| artikel                 |
+| kategorie               |
+| kunde                   |
+| lieferant               |
+| position                |
+| verkauf                 |
++-------------------------+
+6 rows in set (0.000 sec)
+
+MariaDB [dbverkauf_ap4]> SELECT artikel_id, bezeichnung FROM artikel ORDER BY artikel_id;
++------------+-------------------------+
+| artikel_id | bezeichnung             |
++------------+-------------------------+
+|        101 | USB-Tastatur            |
+|        102 | Ergonomische Maus       |
+|        103 | Gigabit-Switch 8-Port   |
+|        104 | Netzwerkkabel Cat6, 5 m |
++------------+-------------------------+
+4 rows in set (0.001 sec)
+
+MariaDB [dbverkauf_ap4]> SELECT artikel_id, bezeichnung
+    -> FROM artikel
+    -> ORDER BY artikel_id;
++------------+-------------------------+
+| artikel_id | bezeichnung             |
++------------+-------------------------+
+|        101 | USB-Tastatur            |
+|        102 | Ergonomische Maus       |
+|        103 | Gigabit-Switch 8-Port   |
+|        104 | Netzwerkkabel Cat6, 5 m |
++------------+-------------------------+
+4 rows in set (0.002 sec)
+
+MariaDB [dbverkauf_ap4]> SELECT @@SESSION.sql_mode AS sql_modus;
++-------------------------------------------------------------------------------------------+
+| sql_modus                                                                                 |
++-------------------------------------------------------------------------------------------+
+| STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION |
++-------------------------------------------------------------------------------------------+
+1 row in set (0.001 sec)
+
+MariaDB [dbverkauf_ap4]> INSERT INTO artikel (artikel_id, kategorie_id, lieferant_id, sku, bezeichnung, preis, bestand) VALUES (199, 1, 1, 'AP4-FEHLER', 'Ungueltiger Preis', 'kein-preis', 1);
+ERROR 1366 (22007): Incorrect decimal value: 'kein-preis' for column `dbverkauf_ap4`.`artikel`.`preis` at row 1
+MariaDB [dbverkauf_ap4]> SHOW WARNINGS;
++-------+------+---------------------------------------------------------------------------------------------+
+| Level | Code | Message                                                                                     |
++-------+------+---------------------------------------------------------------------------------------------+
+| Error | 1366 | Incorrect decimal value: 'kein-preis' for column `dbverkauf_ap4`.`artikel`.`preis` at row 1 |
++-------+------+---------------------------------------------------------------------------------------------+
+1 row in set (0.001 sec)
+
+MariaDB [dbverkauf_ap4]> INSERT INTO artikel (artikel_id, kategorie_id, lieferant_id, sku, bezeichnung, preis, bestand) VALUES (199, 1, 1, 'AP4-FEHLER', 'Korrigierter Preis', 9.99, 1);
+Query OK, 1 row affected (0.003 sec)
+
+MariaDB [dbverkauf_ap4]> SELECT artikel_id, sku, bezeichnung, preis FROM artikel WHERE artikel_id = 199;
++------------+------------+--------------------+-------+
+| artikel_id | sku        | bezeichnung        | preis |
++------------+------------+--------------------+-------+
+|        199 | AP4-FEHLER | Korrigierter Preis |  9.99 |
++------------+------------+--------------------+-------+
+1 row in set (0.002 sec)
+
+MariaDB [dbverkauf_ap4]> DELETE FROM artikel WHERE artikel_id = 199;
+Query OK, 1 row affected (0.003 sec)
+
+MariaDB [dbverkauf_ap4]> notee

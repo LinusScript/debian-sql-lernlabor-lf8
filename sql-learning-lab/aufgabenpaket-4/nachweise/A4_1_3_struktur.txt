@@ -1,0 +1,122 @@
+MariaDB [dbverkauf_ap4]> SHOW TABLES;
++-------------------------+
+| Tables_in_dbverkauf_ap4 |
++-------------------------+
+| artikel                 |
+| kategorie               |
+| kunde                   |
+| lieferant               |
+| position                |
+| verkauf                 |
++-------------------------+
+6 rows in set (0.010 sec)
+
+MariaDB [dbverkauf_ap4]> DESCRIBE artikel;
++--------------+------------------+------+-----+---------+----------------+
+| Field        | Type             | Null | Key | Default | Extra          |
++--------------+------------------+------+-----+---------+----------------+
+| artikel_id   | int(10) unsigned | NO   | PRI | NULL    | auto_increment |
+| kategorie_id | int(10) unsigned | NO   | MUL | NULL    |                |
+| lieferant_id | int(10) unsigned | YES  | MUL | NULL    |                |
+| sku          | varchar(20)      | NO   | UNI | NULL    |                |
+| bezeichnung  | varchar(120)     | NO   |     | NULL    |                |
+| preis        | decimal(10,2)    | NO   |     | NULL    |                |
+| bestand      | int(10) unsigned | NO   |     | 0       |                |
+| aktiv        | tinyint(1)       | NO   |     | 1       |                |
++--------------+------------------+------+-----+---------+----------------+
+8 rows in set (0.004 sec)
+
+MariaDB [dbverkauf_ap4]> SHOW CREATE TABLE kategorie\G
+*************************** 1. row ***************************
+       Table: kategorie
+Create Table: CREATE TABLE `kategorie` (
+  `kategorie_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(80) NOT NULL,
+  `beschreibung` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`kategorie_id`),
+  UNIQUE KEY `uq_kategorie_name` (`name`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+1 row in set (0.002 sec)
+
+MariaDB [dbverkauf_ap4]> SHOW CREATE TABLE lieferant\G
+*************************** 1. row ***************************
+       Table: lieferant
+Create Table: CREATE TABLE `lieferant` (
+  `lieferant_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(120) NOT NULL,
+  `kontakt` varchar(120) DEFAULT NULL,
+  PRIMARY KEY (`lieferant_id`),
+  UNIQUE KEY `uq_lieferant_name` (`name`)
+) ENGINE=InnoDB AUTO_INCREMENT=191 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+1 row in set (0.000 sec)
+
+MariaDB [dbverkauf_ap4]> SHOW CREATE TABLE kunde\G
+*************************** 1. row ***************************
+       Table: kunde
+Create Table: CREATE TABLE `kunde` (
+  `kunde_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(120) NOT NULL,
+  `email` varchar(190) DEFAULT NULL,
+  `strasse` varchar(120) NOT NULL,
+  `plz` varchar(10) NOT NULL,
+  `ort` varchar(80) NOT NULL,
+  PRIMARY KEY (`kunde_id`),
+  UNIQUE KEY `uq_kunde_email` (`email`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+1 row in set (0.001 sec)
+
+MariaDB [dbverkauf_ap4]> SHOW CREATE TABLE artikel\G
+*************************** 1. row ***************************
+       Table: artikel
+Create Table: CREATE TABLE `artikel` (
+  `artikel_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `kategorie_id` int(10) unsigned NOT NULL,
+  `lieferant_id` int(10) unsigned DEFAULT NULL,
+  `sku` varchar(20) NOT NULL,
+  `bezeichnung` varchar(120) NOT NULL,
+  `preis` decimal(10,2) NOT NULL,
+  `bestand` int(10) unsigned NOT NULL DEFAULT 0,
+  `aktiv` tinyint(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`artikel_id`),
+  UNIQUE KEY `uq_artikel_sku` (`sku`),
+  KEY `fk_artikel_kategorie` (`kategorie_id`),
+  KEY `fk_artikel_lieferant` (`lieferant_id`),
+  CONSTRAINT `fk_artikel_kategorie` FOREIGN KEY (`kategorie_id`) REFERENCES `kategorie` (`kategorie_id`) ON UPDATE CASCADE,
+  CONSTRAINT `fk_artikel_lieferant` FOREIGN KEY (`lieferant_id`) REFERENCES `lieferant` (`lieferant_id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `chk_artikel_preis` CHECK (`preis` > 0)
+) ENGINE=InnoDB AUTO_INCREMENT=200 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+1 row in set (0.003 sec)
+
+MariaDB [dbverkauf_ap4]> SHOW CREATE TABLE verkauf\G
+*************************** 1. row ***************************
+       Table: verkauf
+Create Table: CREATE TABLE `verkauf` (
+  `verkauf_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `kunde_id` int(10) unsigned DEFAULT NULL,
+  `verkauft_am` datetime NOT NULL DEFAULT current_timestamp(),
+  `status` enum('offen','bezahlt','storniert') NOT NULL DEFAULT 'offen',
+  PRIMARY KEY (`verkauf_id`),
+  KEY `fk_verkauf_kunde` (`kunde_id`),
+  CONSTRAINT `fk_verkauf_kunde` FOREIGN KEY (`kunde_id`) REFERENCES `kunde` (`kunde_id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=191 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+1 row in set (0.001 sec)
+
+MariaDB [dbverkauf_ap4]> SHOW CREATE TABLE position\G
+*************************** 1. row ***************************
+       Table: position
+Create Table: CREATE TABLE `position` (
+  `verkauf_id` int(10) unsigned NOT NULL,
+  `positions_nr` smallint(5) unsigned NOT NULL,
+  `artikel_id` int(10) unsigned NOT NULL,
+  `menge` smallint(5) unsigned NOT NULL,
+  `einzelpreis` decimal(10,2) NOT NULL,
+  PRIMARY KEY (`verkauf_id`,`positions_nr`),
+  KEY `fk_position_artikel` (`artikel_id`),
+  CONSTRAINT `fk_position_artikel` FOREIGN KEY (`artikel_id`) REFERENCES `artikel` (`artikel_id`) ON UPDATE CASCADE,
+  CONSTRAINT `fk_position_verkauf` FOREIGN KEY (`verkauf_id`) REFERENCES `verkauf` (`verkauf_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `chk_position_menge` CHECK (`menge` > 0),
+  CONSTRAINT `chk_position_preis` CHECK (`einzelpreis` > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+1 row in set (0.001 sec)
+
+MariaDB [dbverkauf_ap4]> notee

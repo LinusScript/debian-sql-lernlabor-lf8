@@ -1,0 +1,73 @@
+Database changed
+Query OK, 0 rows affected (0.000 sec)
+
+Query OK, 1 row affected (0.001 sec)
+
++------------+--------------+--------------+
+| artikel_id | kategorie_id | lieferant_id |
++------------+--------------+--------------+
+|        190 |            1 |            1 |
++------------+--------------+--------------+
+1 row in set (0.000 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+--------------
+INSERT INTO artikel
+    (artikel_id, kategorie_id, lieferant_id, sku, bezeichnung, preis, bestand)
+VALUES
+    (191, 999999, 1, 'AP4-FK-ERR', 'Ungueltiger FK-Test', 10.00, 1)
+--------------
+
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`dbverkauf_ap4`.`artikel`, CONSTRAINT `fk_artikel_kategorie` FOREIGN KEY (`kategorie_id`) REFERENCES `kategorie` (`kategorie_id`) ON UPDATE CASCADE)
+--------------
+DELETE FROM kategorie WHERE kategorie_id = 1
+--------------
+
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`dbverkauf_ap4`.`artikel`, CONSTRAINT `fk_artikel_kategorie` FOREIGN KEY (`kategorie_id`) REFERENCES `kategorie` (`kategorie_id`) ON UPDATE CASCADE)
+Query OK, 0 rows affected (0.000 sec)
+
+Query OK, 1 row affected (0.001 sec)
+
+Query OK, 1 row affected (0.000 sec)
+
+Query OK, 1 row affected (0.000 sec)
+
++------------+--------------+
+| artikel_id | lieferant_id |
++------------+--------------+
+|        192 |         NULL |
++------------+--------------+
+1 row in set (0.000 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.000 sec)
+
+Query OK, 1 row affected (0.001 sec)
+
+Query OK, 1 row affected (0.001 sec)
+
++-------------------+
+| positionen_vorher |
++-------------------+
+|                 1 |
++-------------------+
+1 row in set (0.000 sec)
+
+Query OK, 1 row affected (0.001 sec)
+
++--------------------+
+| positionen_nachher |
++--------------------+
+|                  0 |
++--------------------+
+1 row in set (0.001 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
+--------------
+DELETE FROM artikel WHERE artikel_id = 101
+--------------
+
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`dbverkauf_ap4`.`position`, CONSTRAINT `fk_position_artikel` FOREIGN KEY (`artikel_id`) REFERENCES `artikel` (`artikel_id`) ON UPDATE CASCADE)
