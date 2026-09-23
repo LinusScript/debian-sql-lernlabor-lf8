@@ -1,0 +1,33 @@
+MariaDB [(none)]> SELECT CURRENT_USER() AS angemeldetes_konto;
++----------------------+
+| angemeldetes_konto   |
++----------------------+
+| lf8_pflege@localhost |
++----------------------+
+1 row in set (0.003 sec)
+
+MariaDB [(none)]> SHOW GRANTS;
++-------------------------------------------------------------------------------------------------------------------+
+| Grants for lf8_pflege@localhost                                                                                   |
++-------------------------------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `lf8_pflege`@`localhost` IDENTIFIED BY PASSWORD '[PASSWORTHASH_ENTFERNT]' |
+| GRANT SELECT, INSERT, UPDATE ON `dbverkauf_ap4`.* TO `lf8_pflege`@`localhost`                                     |
++-------------------------------------------------------------------------------------------------------------------+
+2 rows in set (0.000 sec)
+
+MariaDB [(none)]> USE dbverkauf_ap4;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+MariaDB [dbverkauf_ap4]> DELETE FROM artikel WHERE artikel_id = 954;
+ERROR 1142 (42000): DELETE command denied to user 'lf8_pflege'@'localhost' for table `dbverkauf_ap4`.`artikel`
+MariaDB [dbverkauf_ap4]> SELECT artikel_id, sku, bezeichnung FROM artikel WHERE artikel_id = 954;
++------------+-----------+-----------------+
+| artikel_id | sku       | bezeichnung     |
++------------+-----------+-----------------+
+|        954 | A5-REVOKE | AP5 Revoke-Test |
++------------+-----------+-----------------+
+1 row in set (0.001 sec)
+
+MariaDB [dbverkauf_ap4]> notee

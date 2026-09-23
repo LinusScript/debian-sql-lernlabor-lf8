@@ -1,0 +1,24 @@
+MariaDB [(none)]> SELECT 'A5.6 - Recht entziehen' AS abschnitt;
++------------------------+
+| abschnitt              |
++------------------------+
+| A5.6 - Recht entziehen |
++------------------------+
+1 row in set (0.006 sec)
+
+MariaDB [(none)]> INSERT INTO dbverkauf_ap4.artikel (artikel_id, kategorie_id, lieferant_id, sku, bezeichnung, preis, bestand) VALUES (954, 1, 1, 'A5-REVOKE', 'AP5 Revoke-Test', 6.00, 1);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [(none)]> REVOKE DELETE ON dbverkauf_ap4.* FROM 'lf8_pflege'@'localhost';
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [(none)]> SHOW GRANTS FOR 'lf8_pflege'@'localhost';
++-------------------------------------------------------------------------------------------------------------------+
+| Grants for lf8_pflege@localhost                                                                                   |
++-------------------------------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `lf8_pflege`@`localhost` IDENTIFIED BY PASSWORD '[PASSWORTHASH_ENTFERNT]' |
+| GRANT SELECT, INSERT, UPDATE ON `dbverkauf_ap4`.* TO `lf8_pflege`@`localhost`                                     |
++-------------------------------------------------------------------------------------------------------------------+
+2 rows in set (0.000 sec)
+
+MariaDB [(none)]> notee

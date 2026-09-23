@@ -49,6 +49,17 @@ geforderten Aufbauskripte `01_struktur.sql`, `02_integritaet.sql` und
 ePortfolio-Dokumentation. Dafür wird die getrennte Datenbank
 `dbverkauf_ap4` verwendet; `Datenbank Lernfeld08` bleibt unverändert.
 
+## Aufgabenpaket 5: Benutzer und Rechte
+
+Der Ordner [`aufgabenpaket-5/`](aufgabenpaket-5/README.md) dokumentiert die
+Rechtematrix, lokale Konten, `GRANT`, praktische Positiv- und Negativtests,
+die MariaDB-Systemobjekte für Rechte sowie `REVOKE` und `DROP USER`.
+Entsprechend der Aufgabenstellung werden die Befehle direkt in der Konsole
+ausgeführt. Es gibt dafür keine zusätzlichen SQL-Skripte.
+
+Der [Lernplan zum Datenbankexperten](LERNPLAN-DATENBANK-EXPERTE.md) verbindet
+alle Bewertungsbereiche mit einem zwölfwöchigen Übungsprogramm.
+
 ## Weboberflächen
 
 - Startseite: `http://192.168.64.7/`

@@ -30,6 +30,8 @@ die Nachweise für die Themenwoche LF8.
 | Fachgespräch vorbereiten | [Präsentationsleitfaden](docs/07-praesentationsleitfaden.md) |
 | Aufgabenpaket 3 nachweisen | [Einrichtungsprotokoll](sql-learning-lab/portfolio/AUFGABENPAKET-3.md) |
 | Aufgabenpaket 4 bearbeiten | [SQL und Datenbankaufbau](sql-learning-lab/aufgabenpaket-4/README.md) |
+| Aufgabenpaket 5 bearbeiten | [Benutzer und Rechte](sql-learning-lab/aufgabenpaket-5/README.md) |
+| systematisch weiterlernen | [Lernplan zum Datenbankexperten](sql-learning-lab/LERNPLAN-DATENBANK-EXPERTE.md) |
 | Zugangsdaten sicher behandeln | [Sicherheit](SECURITY.md) |
 | SQL praktisch üben | [SQL-Lernlabor](sql-learning-lab/README.md) |
 
@@ -95,9 +97,12 @@ geprüft.
 6. Aufgabenpaket 3 mit dem Einrichtungsprotokoll nachvollziehen.
 7. Aufgabenpaket 4 mit den drei Aufbauskripten und echten `tee`-Nachweisen
    nachvollziehen.
-8. Eigene Terminalausgaben in das ePortfolio übernehmen.
-9. Mit der Bewertungsmatrix prüfen, welche Nachweise noch fehlen.
-10. Fachfragen aus dem Präsentationsleitfaden laut beantworten.
+8. Aufgabenpaket 5 mit Rechtematrix und praktischen Positiv- und Negativtests
+   nachvollziehen.
+9. Den zwölfwöchigen Lernplan für die weitere Vertiefung verwenden.
+10. Eigene Terminalausgaben in das ePortfolio übernehmen.
+11. Mit der Bewertungsmatrix prüfen, welche Nachweise noch fehlen.
+12. Fachfragen aus dem Präsentationsleitfaden laut beantworten.
 
 ## Repository-Struktur
 
@@ -116,7 +121,9 @@ geprüft.
     ├── modelle/                Normalisierung, Chen und relationales Modell
     ├── sql/                    Ausführbare SQL-Lernskripte
     ├── portfolio/              ePortfolio-Vorlage
-    └── aufgabenpaket-4/        SQL-Aufbau, Dokumentation und echte Nachweise
+    ├── aufgabenpaket-4/        SQL-Aufbau, Dokumentation und echte Nachweise
+    ├── aufgabenpaket-5/        Benutzer, Rechte und Zugriffstests
+    └── LERNPLAN-DATENBANK-EXPERTE.md
 ```
 
 ## Nachweise richtig dokumentieren

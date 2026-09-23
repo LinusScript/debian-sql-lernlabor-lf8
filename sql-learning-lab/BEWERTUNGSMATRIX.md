@@ -20,12 +20,16 @@ Original-Arbeitsblatt wird nicht in diesem Repository veröffentlicht.
 | UPDATE/DELETE mit Vorher-Nachher | `sql/04_aenderungen_sicher.sql` |
 | Fünf Rohskriptbefunde | `sql/00_rohskript_mit_fehlern.sql` |
 | Drei Verkaufsfälle und Zeilenzahlen | `sql/02_testdaten.sql` |
-| Drei Rollen und Rechteprüfung | `sql/06_rollen_und_rechte.sql` |
+| Rechtebedarf, Benutzer@Host und Systemobjekte | `aufgabenpaket-5/portfolio/AUFGABENPAKET-5.md` |
+| Drei Aufgabenbereiche mit CREATE USER, GRANT, REVOKE und DROP USER | `aufgabenpaket-5/portfolio/` und `aufgabenpaket-5/nachweise/` |
+| Je Aufgabenbereich zwei erlaubte und zwei verbotene Befehle | `aufgabenpaket-5/nachweise/` |
 | Aufgaben, Lösungen, Wege und Herausforderungen | `portfolio/VORLAGE.md` |
 | Reflexion und nächster Lernschritt | Abschnitt 9 der Portfolio-Vorlage |
 | Aufgabenpaket 4: drei getrennte Aufbauskripte | `aufgabenpaket-4/sql/01_struktur.sql` bis `03_testdaten.sql` |
 | Aufgabenpaket 4: SELECT, UPDATE, DELETE und Fehleranalyse | `aufgabenpaket-4/sql/04_select.sql` bis `06_fehleranalyse.sql` |
 | Aufgabenpaket 4: ePortfolio und Fremdgruppenprüfung | `aufgabenpaket-4/portfolio/` |
+| Aufgabenpaket 5: Benutzer, Rechte, Systemobjekte und Aufräumen | `aufgabenpaket-5/` |
+| Weiterführender Lern- und Übungsplan | `LERNPLAN-DATENBANK-EXPERTE.md` |
 
 ## Persönlicher Nachweisstatus
 
@@ -38,7 +42,7 @@ Original-Arbeitsblatt wird nicht in diesem Repository veröffentlicht.
 | UPDATE und DELETE | ja | [ ] | [ ] |
 | drei Fehlerfälle | ja | [ ] | [ ] |
 | Integritätsregeln | ja | [ ] | [ ] |
-| Rollen und Rechte | ja | [ ] | [ ] |
+| Rollen und Rechte | ja | ja, bereinigte Servernachweise | [ ] |
 | DBMS, Ports, Clients und Logs | ja | [ ] | [ ] |
 | Reflexion und eigener Beitrag | Vorlage | [ ] | [ ] |
 

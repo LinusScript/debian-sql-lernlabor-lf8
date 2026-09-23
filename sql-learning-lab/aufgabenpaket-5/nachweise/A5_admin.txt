@@ -1,0 +1,142 @@
+MariaDB [(none)]> SELECT 'A5.2 - Benutzer anlegen' AS abschnitt;
++-------------------------+
+| abschnitt               |
++-------------------------+
+| A5.2 - Benutzer anlegen |
++-------------------------+
+1 row in set (0.004 sec)
+
+MariaDB [(none)]> CREATE USER 'lf8_lesen'@'localhost' IDENTIFIED BY '[TEMPORAERES_PASSWORT_ENTFERNT]';
+Query OK, 0 rows affected (0.018 sec)
+
+MariaDB [(none)]> CREATE USER 'lf8_pflege'@'localhost' IDENTIFIED BY '[TEMPORAERES_PASSWORT_ENTFERNT]';
+Query OK, 0 rows affected (0.001 sec)
+
+MariaDB [(none)]> CREATE USER 'lf8_struktur'@'localhost' IDENTIFIED BY '[TEMPORAERES_PASSWORT_ENTFERNT]';
+Query OK, 0 rows affected (0.002 sec)
+
+MariaDB [(none)]> SELECT User, Host FROM mysql.user WHERE User IN ('lf8_lesen','lf8_pflege','lf8_struktur') ORDER BY User, Host;
++--------------+-----------+
+| User         | Host      |
++--------------+-----------+
+| lf8_lesen    | localhost |
+| lf8_pflege   | localhost |
+| lf8_struktur | localhost |
++--------------+-----------+
+3 rows in set (0.003 sec)
+
+MariaDB [(none)]> SELECT 'A5.3 - Rechte vergeben' AS abschnitt;
++------------------------+
+| abschnitt              |
++------------------------+
+| A5.3 - Rechte vergeben |
++------------------------+
+1 row in set (0.001 sec)
+
+MariaDB [(none)]> GRANT SELECT ON dbverkauf_ap4.* TO 'lf8_lesen'@'localhost';
+Query OK, 0 rows affected (0.002 sec)
+
+MariaDB [(none)]> GRANT SELECT, INSERT, UPDATE, DELETE ON dbverkauf_ap4.* TO 'lf8_pflege'@'localhost';
+Query OK, 0 rows affected (0.001 sec)
+
+MariaDB [(none)]> GRANT CREATE, ALTER, DROP, INDEX ON dbverkauf_ap4.* TO 'lf8_struktur'@'localhost';
+Query OK, 0 rows affected (0.001 sec)
+
+MariaDB [(none)]> SHOW GRANTS FOR 'lf8_lesen'@'localhost';
++------------------------------------------------------------------------------------------------------------------+
+| Grants for lf8_lesen@localhost                                                                                   |
++------------------------------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `lf8_lesen`@`localhost` IDENTIFIED BY PASSWORD '[PASSWORTHASH_ENTFERNT]' |
+| GRANT SELECT ON `dbverkauf_ap4`.* TO `lf8_lesen`@`localhost`                                                     |
++------------------------------------------------------------------------------------------------------------------+
+2 rows in set (0.000 sec)
+
+MariaDB [(none)]> SHOW GRANTS FOR 'lf8_pflege'@'localhost';
++-------------------------------------------------------------------------------------------------------------------+
+| Grants for lf8_pflege@localhost                                                                                   |
++-------------------------------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `lf8_pflege`@`localhost` IDENTIFIED BY PASSWORD '[PASSWORTHASH_ENTFERNT]' |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `dbverkauf_ap4`.* TO `lf8_pflege`@`localhost`                             |
++-------------------------------------------------------------------------------------------------------------------+
+2 rows in set (0.000 sec)
+
+MariaDB [(none)]> SHOW GRANTS FOR 'lf8_struktur'@'localhost';
++---------------------------------------------------------------------------------------------------------------------+
+| Grants for lf8_struktur@localhost                                                                                   |
++---------------------------------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `lf8_struktur`@`localhost` IDENTIFIED BY PASSWORD '[PASSWORTHASH_ENTFERNT]' |
+| GRANT CREATE, DROP, INDEX, ALTER ON `dbverkauf_ap4`.* TO `lf8_struktur`@`localhost`                                 |
++---------------------------------------------------------------------------------------------------------------------+
+2 rows in set (0.000 sec)
+
+MariaDB [(none)]> SELECT 'A5.5 - Systemobjekte nur lesen' AS abschnitt;
++--------------------------------+
+| abschnitt                      |
++--------------------------------+
+| A5.5 - Systemobjekte nur lesen |
++--------------------------------+
+1 row in set (0.000 sec)
+
+MariaDB [(none)]> SELECT VERSION() AS mariadb_version;
++--------------------------------------+
+| mariadb_version                      |
++--------------------------------------+
+| 11.8.6-MariaDB-0+deb13u1 from Debian |
++--------------------------------------+
+1 row in set (0.001 sec)
+
+MariaDB [(none)]> SHOW CREATE USER 'lf8_lesen'@'localhost';
++--------------------------------------------------------------------------------------------------------+
+| CREATE USER for lf8_lesen@localhost                                                                    |
++--------------------------------------------------------------------------------------------------------+
+| CREATE USER `lf8_lesen`@`localhost` IDENTIFIED BY PASSWORD '[PASSWORTHASH_ENTFERNT]' |
++--------------------------------------------------------------------------------------------------------+
+1 row in set (0.000 sec)
+
+MariaDB [(none)]> SHOW CREATE USER 'lf8_pflege'@'localhost';
++---------------------------------------------------------------------------------------------------------+
+| CREATE USER for lf8_pflege@localhost                                                                    |
++---------------------------------------------------------------------------------------------------------+
+| CREATE USER `lf8_pflege`@`localhost` IDENTIFIED BY PASSWORD '[PASSWORTHASH_ENTFERNT]' |
++---------------------------------------------------------------------------------------------------------+
+1 row in set (0.000 sec)
+
+MariaDB [(none)]> SHOW CREATE USER 'lf8_struktur'@'localhost';
++-----------------------------------------------------------------------------------------------------------+
+| CREATE USER for lf8_struktur@localhost                                                                    |
++-----------------------------------------------------------------------------------------------------------+
+| CREATE USER `lf8_struktur`@`localhost` IDENTIFIED BY PASSWORD '[PASSWORTHASH_ENTFERNT]' |
++-----------------------------------------------------------------------------------------------------------+
+1 row in set (0.000 sec)
+
+MariaDB [(none)]> SELECT User, Host, JSON_VALUE(Priv, '$.access') AS global_access, JSON_VALUE(Priv, '$.plugin') AS plugin FROM mysql.global_priv WHERE User IN ('lf8_lesen','lf8_pflege','lf8_struktur') ORDER BY User;
++--------------+-----------+---------------+-----------------------+
+| User         | Host      | global_access | plugin                |
++--------------+-----------+---------------+-----------------------+
+| lf8_lesen    | localhost | 0             | mysql_native_password |
+| lf8_pflege   | localhost | 0             | mysql_native_password |
+| lf8_struktur | localhost | 0             | mysql_native_password |
++--------------+-----------+---------------+-----------------------+
+3 rows in set (0.001 sec)
+
+MariaDB [(none)]> SELECT User, Host, Select_priv, Insert_priv, Update_priv, Delete_priv, Create_priv, Drop_priv, Alter_priv, Grant_priv FROM mysql.user WHERE User IN ('lf8_lesen','lf8_pflege','lf8_struktur') ORDER BY User;
++--------------+-----------+-------------+-------------+-------------+-------------+-------------+-----------+------------+------------+
+| User         | Host      | Select_priv | Insert_priv | Update_priv | Delete_priv | Create_priv | Drop_priv | Alter_priv | Grant_priv |
++--------------+-----------+-------------+-------------+-------------+-------------+-------------+-----------+------------+------------+
+| lf8_lesen    | localhost | N           | N           | N           | N           | N           | N         | N          | N          |
+| lf8_pflege   | localhost | N           | N           | N           | N           | N           | N         | N          | N          |
+| lf8_struktur | localhost | N           | N           | N           | N           | N           | N         | N          | N          |
++--------------+-----------+-------------+-------------+-------------+-------------+-------------+-----------+------------+------------+
+3 rows in set (0.002 sec)
+
+MariaDB [(none)]> SELECT User, Host, Db, Select_priv, Insert_priv, Update_priv, Delete_priv, Create_priv, Drop_priv, Alter_priv, Index_priv, Grant_priv FROM mysql.db WHERE User IN ('lf8_lesen','lf8_pflege','lf8_struktur') ORDER BY User;
++--------------+-----------+---------------+-------------+-------------+-------------+-------------+-------------+-----------+------------+------------+------------+
+| User         | Host      | Db            | Select_priv | Insert_priv | Update_priv | Delete_priv | Create_priv | Drop_priv | Alter_priv | Index_priv | Grant_priv |
++--------------+-----------+---------------+-------------+-------------+-------------+-------------+-------------+-----------+------------+------------+------------+
+| lf8_lesen    | localhost | dbverkauf_ap4 | Y           | N           | N           | N           | N           | N         | N          | N          | N          |
+| lf8_pflege   | localhost | dbverkauf_ap4 | Y           | Y           | Y           | Y           | N           | N         | N          | N          | N          |
+| lf8_struktur | localhost | dbverkauf_ap4 | N           | N           | N           | N           | Y           | Y         | Y          | Y          | N          |
++--------------+-----------+---------------+-------------+-------------+-------------+-------------+-------------+-----------+------------+------------+------------+
+3 rows in set (0.001 sec)
+
+MariaDB [(none)]> notee

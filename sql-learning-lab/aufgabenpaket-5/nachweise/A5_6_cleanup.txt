@@ -1,0 +1,67 @@
+MariaDB [(none)]> SELECT 'A5.6 - Testdaten und Benutzer aufraeumen' AS abschnitt;
++------------------------------------------+
+| abschnitt                                |
++------------------------------------------+
+| A5.6 - Testdaten und Benutzer aufraeumen |
++------------------------------------------+
+1 row in set (0.001 sec)
+
+MariaDB [(none)]> DELETE FROM dbverkauf_ap4.artikel WHERE artikel_id = 954;
+Query OK, 1 row affected (0.005 sec)
+
+MariaDB [(none)]> DROP USER 'lf8_lesen'@'localhost';
+Query OK, 0 rows affected (0.008 sec)
+
+MariaDB [(none)]> DROP USER 'lf8_pflege'@'localhost';
+Query OK, 0 rows affected (0.002 sec)
+
+MariaDB [(none)]> DROP USER 'lf8_struktur'@'localhost';
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [(none)]> SELECT User, Host FROM mysql.user WHERE User IN ('lf8_lesen','lf8_pflege','lf8_struktur');
+Empty set (0.002 sec)
+
+MariaDB [(none)]> SELECT SCHEMA_NAME AS datenbank_vorhanden FROM information_schema.SCHEMATA WHERE SCHEMA_NAME = 'dbverkauf_ap4';
++---------------------+
+| datenbank_vorhanden |
++---------------------+
+| dbverkauf_ap4       |
++---------------------+
+1 row in set (0.001 sec)
+
+MariaDB [(none)]> SELECT COUNT(*) AS anzahl_tabellen FROM information_schema.TABLES WHERE TABLE_SCHEMA = 'dbverkauf_ap4';
++-----------------+
+| anzahl_tabellen |
++-----------------+
+|               6 |
++-----------------+
+1 row in set (0.000 sec)
+
+MariaDB [(none)]> SELECT COUNT(*) AS anzahl_artikel FROM dbverkauf_ap4.artikel;
++----------------+
+| anzahl_artikel |
++----------------+
+|              4 |
++----------------+
+1 row in set (0.001 sec)
+
+MariaDB [(none)]> SELECT artikel_id, sku, bezeichnung, preis, bestand FROM dbverkauf_ap4.artikel ORDER BY artikel_id;
++------------+----------+-------------------------+-------+---------+
+| artikel_id | sku      | bezeichnung             | preis | bestand |
++------------+----------+-------------------------+-------+---------+
+|        101 | AP4-1001 | USB-Tastatur            | 26.50 |      20 |
+|        102 | AP4-1002 | Ergonomische Maus       | 29.50 |      15 |
+|        103 | AP4-2001 | Gigabit-Switch 8-Port   | 59.90 |       8 |
+|        104 | AP4-2002 | Netzwerkkabel Cat6, 5 m |  8.90 |      40 |
++------------+----------+-------------------------+-------+---------+
+4 rows in set (0.001 sec)
+
+MariaDB [(none)]> SELECT COUNT(*) AS temporaere_ap5_tabellen FROM information_schema.TABLES WHERE TABLE_SCHEMA = 'dbverkauf_ap4' AND TABLE_NAME LIKE 'lf8_%';
++-------------------------+
+| temporaere_ap5_tabellen |
++-------------------------+
+|                       0 |
++-------------------------+
+1 row in set (0.001 sec)
+
+MariaDB [(none)]> notee

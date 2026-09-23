@@ -1,0 +1,44 @@
+MariaDB [(none)]> SELECT CURRENT_USER() AS angemeldetes_konto;
++---------------------+
+| angemeldetes_konto  |
++---------------------+
+| lf8_lesen@localhost |
++---------------------+
+1 row in set (0.001 sec)
+
+MariaDB [(none)]> SHOW GRANTS;
++------------------------------------------------------------------------------------------------------------------+
+| Grants for lf8_lesen@localhost                                                                                   |
++------------------------------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `lf8_lesen`@`localhost` IDENTIFIED BY PASSWORD '[PASSWORTHASH_ENTFERNT]' |
+| GRANT SELECT ON `dbverkauf_ap4`.* TO `lf8_lesen`@`localhost`                                                     |
++------------------------------------------------------------------------------------------------------------------+
+2 rows in set (0.000 sec)
+
+MariaDB [(none)]> USE dbverkauf_ap4;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+MariaDB [dbverkauf_ap4]> SELECT artikel_id, bezeichnung, preis FROM artikel ORDER BY artikel_id LIMIT 2;
++------------+-------------------+-------+
+| artikel_id | bezeichnung       | preis |
++------------+-------------------+-------+
+|        101 | USB-Tastatur      | 26.50 |
+|        102 | Ergonomische Maus | 29.50 |
++------------+-------------------+-------+
+2 rows in set (0.001 sec)
+
+MariaDB [dbverkauf_ap4]> SELECT COUNT(*) AS anzahl_artikel FROM artikel;
++----------------+
+| anzahl_artikel |
++----------------+
+|              4 |
++----------------+
+1 row in set (0.001 sec)
+
+MariaDB [dbverkauf_ap4]> UPDATE artikel SET preis = preis WHERE artikel_id = 101;
+ERROR 1142 (42000): UPDATE command denied to user 'lf8_lesen'@'localhost' for table `dbverkauf_ap4`.`artikel`
+MariaDB [dbverkauf_ap4]> INSERT INTO artikel (artikel_id, kategorie_id, lieferant_id, sku, bezeichnung, preis, bestand) VALUES (951, 1, 1, 'A5-LESEN', 'Nicht erlaubt', 1.00, 1);
+ERROR 1142 (42000): INSERT command denied to user 'lf8_lesen'@'localhost' for table `dbverkauf_ap4`.`artikel`
+MariaDB [dbverkauf_ap4]> notee

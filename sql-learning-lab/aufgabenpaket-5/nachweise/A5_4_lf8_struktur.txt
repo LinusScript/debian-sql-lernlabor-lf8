@@ -1,0 +1,41 @@
+MariaDB [(none)]> SELECT CURRENT_USER() AS angemeldetes_konto;
++------------------------+
+| angemeldetes_konto     |
++------------------------+
+| lf8_struktur@localhost |
++------------------------+
+1 row in set (0.003 sec)
+
+MariaDB [(none)]> SHOW GRANTS;
++---------------------------------------------------------------------------------------------------------------------+
+| Grants for lf8_struktur@localhost                                                                                   |
++---------------------------------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `lf8_struktur`@`localhost` IDENTIFIED BY PASSWORD '[PASSWORTHASH_ENTFERNT]' |
+| GRANT CREATE, DROP, INDEX, ALTER ON `dbverkauf_ap4`.* TO `lf8_struktur`@`localhost`                                 |
++---------------------------------------------------------------------------------------------------------------------+
+2 rows in set (0.002 sec)
+
+MariaDB [(none)]> USE dbverkauf_ap4;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+MariaDB [dbverkauf_ap4]> CREATE TABLE lf8_struktur_test (id INT PRIMARY KEY, hinweis VARCHAR(50));
+Query OK, 0 rows affected (0.009 sec)
+
+MariaDB [dbverkauf_ap4]> ALTER TABLE lf8_struktur_test ADD COLUMN erstellt_am TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+Query OK, 0 rows affected (0.007 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [dbverkauf_ap4]> CREATE INDEX idx_lf8_hinweis ON lf8_struktur_test (hinweis);
+Query OK, 0 rows affected (0.008 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [dbverkauf_ap4]> SELECT * FROM artikel LIMIT 1;
+ERROR 1142 (42000): SELECT command denied to user 'lf8_struktur'@'localhost' for table `dbverkauf_ap4`.`artikel`
+MariaDB [dbverkauf_ap4]> INSERT INTO artikel (artikel_id, kategorie_id, lieferant_id, sku, bezeichnung, preis, bestand) VALUES (953, 1, 1, 'A5-STRUKTUR', 'Nicht erlaubt', 1.00, 1);
+ERROR 1142 (42000): INSERT command denied to user 'lf8_struktur'@'localhost' for table `dbverkauf_ap4`.`artikel`
+MariaDB [dbverkauf_ap4]> DROP TABLE lf8_struktur_test;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [dbverkauf_ap4]> notee
