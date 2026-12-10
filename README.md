@@ -1,152 +1,30 @@
-# Debian-, Linux- und SQL-Lernlabor
+# Mein Datenbank-Lernlabor für LF8
 
-Dieses private Lernrepository dokumentiert den Aufbau einer Debian-13-VM vom
-Linux-Terminal bis zum vollständigen MariaDB-Lernserver. Es verbindet
-Systemadministration, SQL-Grundlagen, Datenmodellierung, Rechteverwaltung und
-die Nachweise für die Themenwoche LF8.
+Für die erste Themenwoche in Lernfeld 8 habe ich mit einer eigenen Datenbankumgebung gearbeitet. Die gemeinsame Word-Abgabe beschreibt den Aufbau unserer Gruppe mit UniServer Zero und MySQL. Hier zeige ich ergänzend, was ich selbst mit Debian und MariaDB gemacht und geprüft habe.
 
-## Was im Lernserver enthalten ist
+## Einstieg für die Gruppenabgabe
 
-- Debian 13 (Trixie) mit XFCE und LightDM
-- MariaDB als relationales Datenbankmanagementsystem
-- Apache und PHP für lokale Webwerkzeuge
-- phpMyAdmin und Adminer zur grafischen Datenbankverwaltung
-- Cockpit zur grafischen Serververwaltung
-- Datenbank `schule` mit normalisiertem Verkaufsschema und Testdaten
-- Terminalbasierte SQL-Sitzungen mit Protokolldateien
-- Shell-Audit für interaktive Befehle
-- Übungen, Fehlerfälle, Rollen, Integritätstests und ePortfolio-Vorlage
+**[Aufgabenpaket 3: Meine Datenbankumgebung einrichten und prüfen](sql-learning-lab/portfolio/AUFGABENPAKET-3.md)**
 
-## Einstieg
+In diesem Nachweis steht, welche Umgebung ich verwendet habe, wie ich die Verbindung geprüft habe und was beim Anhalten und Neustarten passiert ist. Dort stehen auch die Befehle und die dokumentierten Ergebnisse.
 
-| Ziel | Dokument |
-| --- | --- |
-| Gesamtsystem verstehen | [Systemübersicht](docs/01-systemuebersicht.md) |
-| Installation nachvollziehen | [Installation und Wiederaufbau](docs/02-installation-und-wiederaufbau.md) |
-| Weboberflächen unterscheiden | [Weboberflächen](docs/03-weboberflaechen.md) |
-| SQL im Terminal und Logs nutzen | [Terminal und Protokollierung](docs/04-terminal-und-protokollierung.md) |
-| Verbindungs- und APT-Fehler lösen | [Fehlerbehebung](docs/05-fehlerbehebung.md) |
-| Nach Bewertungsbogen lernen | [Lernpfad und Bewertung](docs/06-lernpfad-und-bewertung.md) |
-| Fachgespräch vorbereiten | [Präsentationsleitfaden](docs/07-praesentationsleitfaden.md) |
-| Aufgabenpaket 3 nachweisen | [Einrichtungsprotokoll](sql-learning-lab/portfolio/AUFGABENPAKET-3.md) |
-| Aufgabenpaket 4 bearbeiten | [SQL und Datenbankaufbau](sql-learning-lab/aufgabenpaket-4/README.md) |
-| Aufgabenpaket 5 bearbeiten | [Benutzer und Rechte](sql-learning-lab/aufgabenpaket-5/README.md) |
-| systematisch weiterlernen | [Lernplan zum Datenbankexperten](sql-learning-lab/LERNPLAN-DATENBANK-EXPERTE.md) |
-| Zugangsdaten sicher behandeln | [Sicherheit](SECURITY.md) |
-| SQL praktisch üben | [SQL-Lernlabor](sql-learning-lab/README.md) |
+- **Umgebung:** Debian 13 (Trixie) mit MariaDB 11.8.6. MariaDB speichert die Tabellen und führt die Datenbankbefehle aus.
+- **Testdatenbank:** Ich habe eine kleine Datenbank angelegt, sie in der Liste der Datenbanken gefunden und anschließend wieder gelöscht.
+- **Anhalten und Neustarten:** Während MariaDB angehalten war, scheiterte die Verbindung erwartungsgemäß. Nach dem Neustart konnte ich mich wieder verbinden und die Serverversion abfragen.
+- **Verkaufsdaten:** Die vorbereiteten Daten ergaben neun Verkäufe und elf Verkaufspositionen. Bei zwei Verkäufen gab es jeweils zwei Positionen.
 
-## Architektur
+## Weitere Nachweise
 
-```mermaid
-flowchart LR
-    B[Browser] -->|HTTP 80| A[Apache Dashboard]
-    B -->|HTTP 80| P[phpMyAdmin]
-    B -->|HTTP 80| D[Adminer]
-    B -->|HTTPS 9090| C[Cockpit]
-    T[Terminal / MariaDB-Client] -->|lokal 3306| M[(MariaDB)]
-    P --> M
-    D --> M
-    S[SQL-Skripte] --> T
-    T --> L[SQL-Sitzungslogs]
-    H[Bash-Sitzung] --> Q[Shell-Audit-Log]
-```
+- [Aufgabenpaket 4: Tabellen anlegen, Daten abfragen und Fehler prüfen](sql-learning-lab/aufgabenpaket-4/README.md)
+- [Aufgabenpaket 5: Benutzer anlegen und ihre Zugriffe prüfen](sql-learning-lab/aufgabenpaket-5/README.md)
 
-Der MariaDB-Port `3306` muss für dieses lokale Lernlabor nicht im Netzwerk
-freigegeben werden. Terminal, phpMyAdmin und Adminer greifen auf dem Server
-lokal auf MariaDB zu.
+Diese Nachweise gehören zu meiner Übungsumgebung. Die Datenbanknamen in den jeweiligen Belegen zeigen, wo die Befehle ausgeführt wurden.
 
-## Schnellstart auf der Debian-VM
+## Zum Nachlesen
 
-```bash
-cd ~/sql-lab
-./bin/check-lab.sh
-./bin/start-sql-session.sh
-```
-
-In MariaDB helfen diese ersten Befehle:
-
-```sql
-SHOW DATABASES;
-USE schule;
-SHOW TABLES;
-SELECT * FROM artikel ORDER BY artikel_id;
-SELECT * FROM v_verkaufsuebersicht ORDER BY verkauf_id, positions_nr;
-```
-
-## Lokale Webadressen
-
-Die aktuelle VM-Adresse lautet `192.168.64.7`:
-
-- Dashboard: <http://192.168.64.7/>
-- phpMyAdmin: <http://192.168.64.7/phpmyadmin/>
-- Adminer: <http://192.168.64.7/adminer/>
-- Cockpit: <https://192.168.64.7:9090/>
-
-Die IP-Adresse kann sich nach einem Neustart oder einer Änderung der
-VM-Netzwerkkonfiguration ändern. Mit `ip -br address` wird die aktuelle Adresse
-geprüft.
-
-## Empfohlene Lernreihenfolge
-
-1. Systemübersicht lesen und Dienste, Clients und Ports erklären.
-2. Normalisierung und Datenmodelle im Ordner `sql-learning-lab/modelle/`
-   durcharbeiten.
-3. Schema und Testdaten aus `sql-learning-lab/sql/` nachvollziehen.
-4. Sechs Abfragen, sichere Änderungen und drei Fehlerfälle ausführen.
-5. Integritätsregeln und Rollen praktisch testen.
-6. Aufgabenpaket 3 mit dem Einrichtungsprotokoll nachvollziehen.
-7. Aufgabenpaket 4 mit den drei Aufbauskripten und echten `tee`-Nachweisen
-   nachvollziehen.
-8. Aufgabenpaket 5 mit Rechtematrix und praktischen Positiv- und Negativtests
-   nachvollziehen.
-9. Den zwölfwöchigen Lernplan für die weitere Vertiefung verwenden.
-10. Eigene Terminalausgaben in das ePortfolio übernehmen.
-11. Mit der Bewertungsmatrix prüfen, welche Nachweise noch fehlen.
-12. Fachfragen aus dem Präsentationsleitfaden laut beantworten.
-
-## Repository-Struktur
-
-```text
-.
-├── README.md
-├── SECURITY.md
-├── docs/                       Gesamtdokumentation und Lernpfad
-├── kapitel/                    Linux-Grundlagen
-├── aufgaben/                   Linux-Übungen
-├── befehle/                    Linux-Befehlsübersicht
-├── notizen/                    Eigene Notizen
-├── debian-server-config/       Dashboard- und Shell-Audit-Konfiguration
-└── sql-learning-lab/
-    ├── bin/                    Prüf-, Sitzungs- und Backupskripte
-    ├── modelle/                Normalisierung, Chen und relationales Modell
-    ├── sql/                    Ausführbare SQL-Lernskripte
-    ├── portfolio/              ePortfolio-Vorlage
-    ├── aufgabenpaket-4/        SQL-Aufbau, Dokumentation und echte Nachweise
-    ├── aufgabenpaket-5/        Benutzer, Rechte und Zugriffstests
-    └── LERNPLAN-DATENBANK-EXPERTE.md
-```
-
-## Nachweise richtig dokumentieren
-
-Ein guter Nachweis enthält nicht nur den SQL-Befehl, sondern vier Teile:
-
-1. Ziel: Was soll geprüft oder verändert werden?
-2. Befehl: Welche Anweisung wurde verwendet?
-3. Ergebnis: Welche Ausgabe oder Fehlermeldung erschien?
-4. Erklärung: Warum ist das Ergebnis fachlich richtig?
-
-Die vorbereiteten Dateien sind Lernmaterial. Eigene Ausgaben, Begründungen und
-Reflexionen müssen selbst ergänzt werden, damit das ePortfolio die eigene
-Leistung belegt.
-
-## Git-Arbeitsablauf
-
-```bash
-git status
-git add .
-git commit -m "Lernnachweis ergänzen"
-git push
-```
-
-Vor jedem Push prüfen, dass keine Passwörter, Tokens, privaten Schlüssel,
-Datenbank-Dumps oder persönlichen Logdateien enthalten sind.
+- [So ist die Umgebung aufgebaut](docs/01-systemuebersicht.md)
+- [So lässt sich die Umgebung einrichten](docs/02-installation-und-wiederaufbau.md)
+- [Was die Werkzeuge im Browser machen](docs/03-weboberflaechen.md)
+- [Wie ich Befehle und Ausgaben festhalte](docs/04-terminal-und-protokollierung.md)
+- [Wie ich bei Problemen vorgehe](docs/05-fehlerbehebung.md)
+- [Übersicht über das Lernlabor und seine Dateien](sql-learning-lab/README.md)
