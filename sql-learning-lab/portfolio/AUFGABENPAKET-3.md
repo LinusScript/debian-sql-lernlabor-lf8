@@ -1,158 +1,59 @@
-# Aufgabenpaket 3: Datenbankmanagementsystem einrichten
+# Aufgabenpaket 3 | Meine Datenbankumgebung einrichten und prüfen
 
-Name: ____________________
+Ich habe meine eigene Lernumgebung am **22. September 2026** geprüft. Sie ergänzt die Gruppenabgabe, in der wir den vorgegebenen Weg mit UniServer Zero und MySQL beschreiben. Für meinen Teil habe ich **Debian 13 (Trixie)** mit **MariaDB 11.8.6** verwendet.
 
-Klasse: ____________________
+## A3.1 · Welche Umgebung ich verwendet habe
 
-Lerngruppe: ____________________
+Für die Gruppenarbeit standen UniServer Zero und XAMPP zur Auswahl. UniServer Zero kann nach dem Entpacken gestartet werden. XAMPP bringt neben der Datenbank weitere Werkzeuge mit, zum Beispiel phpMyAdmin. Auf meinem Rechner war MariaDB auf Debian bereits eingerichtet. Ich konnte die vorhandene Umgebung deshalb für die Funktionsprüfung verwenden.
 
-Durchgeführt am 22.09.2026 auf der Debian-VM `debian-vm` unter
-`192.168.64.7`.
+MariaDB speichert die Tabellen und verarbeitet die SQL-Befehle. Ich habe die Befehle in der Konsole eingegeben und dort auch die Ergebnisse gesehen. Für die Arbeit im Browser standen phpMyAdmin und Adminer bereit. Über Cockpit konnte ich sehen, ob der Datenbankdienst lief.
 
-## Ziel
+## A3.2 · Wie die Umgebung vorbereitet war
 
-Ich prüfe eine vorhandene MariaDB-Umgebung, dokumentiere Produkt, Version,
-Port und Startweg, protokolliere eine Funktionsprüfung mit `tee` und teste das
-kontrollierte Stoppen und Starten. Anschließend setze ich das normalisierte
-Modell aus Aufgabenpaket 1 und 2 als Datenbank `Datenbank Lernfeld08` um.
+- **Betriebssystem:** Debian 13 (Trixie)
+- **Datenbankprogramm:** MariaDB 11.8.6
+- **Lokale Adresse und Port:** `127.0.0.1:3306`
+- **Start des Dienstes:** `systemctl start mariadb`
 
-## A3.1: Umgebung auswählen und vorbereiten
+Mit einer Sicherung kann ich einen vorhandenen Datenstand bei Bedarf wiederherstellen. Die [Aufbauanleitung](../../docs/02-installation-und-wiederaufbau.md) beschreibt die Einrichtung und den Wiederaufbau. Wenn die Verbindung scheitert, prüfe ich zuerst, ob MariaDB läuft und ob der Port stimmt. Danach schaue ich in das Protokoll des Datenbankdienstes.
 
-### Vergleich
+## A3.3 · Verbindung und Testdatenbank prüfen
 
-| Kriterium | UniServer Zero | XAMPP | Native MariaDB auf Debian |
-| --- | --- | --- | --- |
-| Plattform | vor allem portable Windows-Umgebung | gebündelte Entwicklungsumgebung | direkt in Debian integriert |
-| Installation | portabel nach dem Entpacken | eigenes Paket mit mehreren Komponenten | reproduzierbar über `apt` |
-| Dienststeuerung | UniController | XAMPP-Control-Panel | `systemctl` |
-| SQL-Konsole | enthaltene MySQL-/MariaDB-Werkzeuge | enthaltene Werkzeuge | `mariadb`-Client über SSH |
-| Verwaltungsoberfläche | je nach Paket | phpMyAdmin | phpMyAdmin und Adminer vorhanden |
-| Protokollierung | paketabhängig | paketabhängig | MariaDB-`tee`, `journalctl` und Shell-Audit |
+Ich habe die Konsole auf dem Debian-Rechner geöffnet und die Serverversion, den Port und die Liste der Datenbanken abgefragt. Für den Test habe ich die Datenbank `db_probe` angelegt und danach wieder gelöscht. Mit `tee` lässt sich festhalten, was eingegeben wurde und welche Ausgabe dazu erschien.
 
-### Entscheidung
-
-Ich verwende die bereits vorhandene native MariaDB-Installation auf Debian.
-Die Aufgabenstellung erlaubt eine geeignete vorhandene Installation. Meine
-Entscheidung beruht auf mindestens drei Kriterien:
-
-1. MariaDB ist bereits lauffähig und mit den geforderten SQL-Anweisungen
-   kompatibel.
-2. Installation, Start und Stopp sind mit `apt` und `systemctl`
-   reproduzierbar.
-3. Die Arbeit erfolgt hauptsächlich in der SQL-Konsole und kann mit `tee`
-   protokolliert werden.
-4. phpMyAdmin und Adminer stehen ergänzend zur visuellen Kontrolle bereit.
-5. Es wird kein paralleler XAMPP-/UniServer-Datenbankdienst benötigt, der Port
-   `3306` belegen könnte.
-
-MySQL Workbench wird wegen möglicher Unterschiede zu MariaDB nicht verwendet.
-
-### Ziel- und Dokumentationsordner
-
-```text
-/root/lf8-lernfeld08/
-├── sql/       SQL-Dateien und Start-/Stopp-Skript
-├── logs/      Funktions-, Port-, Daten- und Betriebsprotokolle
-└── backups/   Sicherungen vor einem erneuten Aufbau
-```
-
-### Rückfallweg
-
-Die bestehende Datenbank `schule` bleibt unverändert. Eine schon vorhandene
-`Datenbank Lernfeld08` wird vor einem Neuaufbau mit `mariadb-dump` gesichert.
-Beim ersten Aufbau war keine Sicherung erforderlich, weil die Datenbank noch
-nicht existierte. Das Schema und alle Übungsdaten lassen sich aus den
-versionierten SQL-Dateien reproduzieren.
-
-## A3.2: Server installieren oder vorbereiten
-
-### Produkt und Version
-
-| Bestandteil | Ergebnis |
+| Was ich geprüft habe | Dokumentiertes Ergebnis |
 | --- | --- |
-| Betriebssystem | Debian GNU/Linux 13 (Trixie) |
-| DBMS | MariaDB Server |
-| Serverversion | `11.8.6-MariaDB-0+deb13u1` |
-| Client | MariaDB-Konsolenclient 15.2 |
-| Host | `debian-vm` |
-| Port | `3306` |
-| Bindung | `127.0.0.1:3306` |
-| Dienst | `mariadb.service` |
-| Startweg | `systemctl start mariadb` |
-| Datenverzeichnis | `/var/lib/mysql` |
+| Serverversion und Verbindung | Die Verbindung funktionierte. MariaDB meldete `11.8.6-MariaDB-0+deb13u1`. |
+| Port | MariaDB lauschte lokal auf `127.0.0.1:3306`. |
+| Testdatenbank anlegen | `db_probe` erschien in der Datenbankliste. |
+| Testdatenbank löschen | Die Abfrage nach `db_probe` ergab anschließend keinen Treffer. |
 
-Die Bindung an `127.0.0.1` ist für das Lernlabor sinnvoll: MariaDB ist nicht
-direkt im VM-Netz veröffentlicht. SSH, phpMyAdmin und Adminer ermöglichen den
-benötigten Zugriff.
-
-### Reproduzierbare Installation
-
-```bash
-apt update
-apt install mariadb-server mariadb-client
-systemctl enable --now mariadb
-mariadb --version
-systemctl status mariadb --no-pager
-```
-
-Für reine SQL-Arbeit genügt MariaDB. Apache wird nur für das Dashboard,
-phpMyAdmin und Adminer benötigt. Die vorhandenen, aber für den Datenbankstart
-nicht benötigten Dienste wurden während der Start-/Stopp-Prüfung nicht beendet.
-
-## A3.3: Verbindung und Version prüfen
-
-### Lokale Verbindung
-
-Als Linux-`root` wurde der lokale MariaDB-Administrator über den Unix-Socket
-verwendet:
-
-```bash
-mariadb
-```
-
-### Protokollierung mit tee
+<details>
+<summary>Befehle der Funktionsprüfung anzeigen</summary>
 
 ```sql
-tee /root/lf8-lernfeld08/logs/ap3-funktionspruefung.txt
-
 SELECT VERSION() AS mariadb_version;
 SELECT @@hostname AS server, @@port AS port;
 SHOW DATABASES;
 
-DROP DATABASE IF EXISTS db_probe;
 CREATE DATABASE db_probe;
 SHOW DATABASES LIKE 'db_probe';
 DROP DATABASE db_probe;
 SHOW DATABASES LIKE 'db_probe';
-
-notee
 ```
 
-### Ergebnis
+Die Mitschrift der Funktionsprüfung lag auf dem Debian-Rechner in `/root/lf8-lernfeld08/logs/ap3-funktionspruefung.txt`. Die Tabelle oben gibt die protokollierten Ergebnisse zusammengefasst wieder.
 
-```text
-mariadb_version: 11.8.6-MariaDB-0+deb13u1 from Debian
-server: debian-vm
-port: 3306
-db_probe nach CREATE sichtbar: ja
-db_probe nach DROP vorhanden: nein
-```
+</details>
 
-Portprüfung:
+## A3.4 · Was beim Anhalten und Neustarten passiert ist
 
-```bash
-ss -ltnp | grep ':3306 '
-```
+Vor dem Stopp war MariaDB erreichbar. Nach dem Stopp zeigte der Dienst den Zustand `inactive`. Ein neuer Verbindungsversuch endete mit **Fehler 2002**, weil der lokale Verbindungsweg zum Server nicht erreichbar war. Das war für diesen Test das erwartete Ergebnis.
 
-Ergebnis: MariaDB lauscht lokal auf `127.0.0.1:3306`.
+Nach dem Neustart war der Dienst wieder aktiv. Ich konnte die Verbindung erneut öffnen und dieselbe MariaDB-Version abfragen. Damit war für mich der vollständige Ablauf überprüft: Verbindung vorher, erwarteter Fehler während des Stopps und erfolgreiche Verbindung danach.
 
-## A3.4: Start und Stopp testen
-
-Die Prüfung wurde mit `06_ap3_start_stopp.sh` durchgeführt. Das Skript besitzt
-eine Wiederanlauf-Garantie, damit MariaDB auch nach einem unerwarteten Fehler
-erneut gestartet wird.
-
-### Betriebsprotokoll
+<details>
+<summary>Zusammenfassung aus dem Betriebsprotokoll anzeigen</summary>
 
 ```text
 Ausgangszustand MariaDB: active
@@ -166,103 +67,16 @@ Version nachher: 11.8.6-MariaDB-0+deb13u1
 Skript-Rückgabewert: 0
 ```
 
-Serverprotokoll:
+Das Betriebsprotokoll lag auf dem Debian-Rechner in `/root/lf8-lernfeld08/logs/ap3-start-stopp-20260922-123635.txt`.
 
-```text
-/root/lf8-lernfeld08/logs/ap3-start-stopp-20260922-123635.txt
-```
+</details>
 
-Der Verbindungsausfall war erwartet und belegt, dass wirklich der
-Datenbankserver beendet war. Unnötige Dienste blieben aktiv.
+## Verbindung zur Verkaufsaufgabe
 
-## Neue Datenbank `Datenbank Lernfeld08`
+In der separaten Datenbank `Datenbank Lernfeld08` wurden neun Verkäufe und elf Positionen geprüft. Verkauf 6 hat zwei Positionen mit zusammen 820,00 €. Verkauf 9 hat ebenfalls zwei Positionen und ergibt zusammen 60,00 €. So lässt sich am Beispiel erkennen, warum ein Verkauf mehrere Positionen haben kann.
 
-### Aufbau
+Die Übungen zu [SQL und Datenbankaufbau](../aufgabenpaket-4/README.md) und zu [Benutzern und Rechten](../aufgabenpaket-5/README.md) enthalten weitere Befehle und Ausgaben aus meinem Lernlabor.
 
-```bash
-mariadb < /root/lf8-lernfeld08/sql/01_datenbank_und_schema.sql
-mariadb < /root/lf8-lernfeld08/sql/02_testdaten.sql
-mariadb < /root/lf8-lernfeld08/sql/04_rechte.sql
-mariadb --table < /root/lf8-lernfeld08/sql/03_pruefungen.sql
-```
+## Was die Prüfung zeigt
 
-### Tabellen und Zeilenzahlen
-
-| Tabelle | Aufgabe | Zeilen |
-| --- | --- | ---: |
-| `kunde` | bereinigte Kundendaten | 9 |
-| `mitarbeiter` | eindeutige Verkaufsmitarbeiter | 7 |
-| `hersteller` | Hersteller und Herstellerland | 5 |
-| `artikel` | Artikel mit Herstellerbezug | 6 |
-| `verkauf` | Zuordnung Kunde und Mitarbeiter | 9 |
-| `position` | Artikel, Menge und Einzelpreis je Verkauf | 11 |
-
-Die Zahlen stimmen mit der Normalisierung überein: Aus neun Rohzeilen werden
-elf Positionen, weil Verkauf 6 und Verkauf 9 jeweils zwei Artikel enthalten.
-
-### Schlüssel und Beziehungen
-
-- `kunde.kunden_id`, `mitarbeiter.mitarbeiter_id`,
-  `hersteller.hersteller_id`, `artikel.artikel_id` und
-  `verkauf.verkaufs_id` sind künstliche Primärschlüssel.
-- `position` ist eine schwache Entität.
-- Der Primärschlüssel von `position` ist
-  `(verkaufs_id, positions_nr)`.
-- `positions_nr` ist nur innerhalb eines Verkaufs eindeutig und damit der
-  partielle Schlüssel.
-- Das Löschen eines Verkaufs löscht seine Positionen mit `ON DELETE CASCADE`.
-- Referenzierte Kunden, Mitarbeiter, Hersteller und Artikel werden durch
-  `ON DELETE RESTRICT` geschützt.
-
-### Kontrollierte Verkaufswerte
-
-| Verkauf | Positionen | Gesamtwert |
-| ---: | ---: | ---: |
-| 1 | 1 | 20,00 € |
-| 2 | 1 | 30,00 € |
-| 3 | 1 | 300,00 € |
-| 4 | 1 | 20,00 € |
-| 5 | 1 | 1.000,00 € |
-| 6 | 2 | 820,00 € |
-| 7 | 1 | 2.500,00 € |
-| 8 | 1 | 2.500,00 € |
-| 9 | 2 | 60,00 € |
-
-Damit sind auch die mehrdeutigen Rohwerte aus Aufgabenpaket 1 nachvollziehbar
-auf einzelne Positionen verteilt.
-
-### Lernkonten und Rechte
-
-| Konto | Rechte auf `Datenbank Lernfeld08` |
-| --- | --- |
-| `sqlstudent@localhost` | alle Rechte innerhalb der Lerndatenbank |
-| `sql_leser@localhost` | `SELECT` |
-| `sql_pflege@localhost` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
-| `sql_entwicklung@localhost` | alle Rechte innerhalb der Lerndatenbank |
-
-Anmeldung als Lernbenutzer:
-
-```bash
-mariadb -u sqlstudent -p --database='Datenbank Lernfeld08'
-```
-
-Der Datenbankname enthält ein Leerzeichen. Innerhalb von SQL wird er deshalb
-so geschrieben:
-
-```sql
-USE `Datenbank Lernfeld08`;
-```
-
-## Eigene Reflexion
-
-Diese vier Punkte in eigenen Worten ergänzen:
-
-1. Welche Entscheidung bei der Werkzeugwahl kann ich besonders gut begründen?
-2. Welche Schwierigkeit trat bei Verbindung, Port, Rechten oder Datenmodell
-   auf und wie habe ich die Ursache geprüft?
-3. Warum ist das `tee`-Protokoll für meinen Lösungsweg nützlich?
-4. Welchen konkreten SQL-Schritt übe ich als Nächstes und woran erkenne ich,
-   dass ich ihn beherrsche?
-
-Keine fertige Reflexion übernehmen. Im Fachgespräch muss der persönliche
-Lernweg anhand eines eigenen Beispiels erklärt werden können.
+Der kurze Verbindungsversuch vor und nach dem Neustart hat mir geholfen, den Zustand des Servers zu überprüfen. Bei einer Wiederholung würde ich die Eingaben und Ausgaben direkt zusammen ablegen. Dann lässt sich jeder Schritt anhand seines Ergebnisses nachvollziehen.
